@@ -1,21 +1,47 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Happy Birthday Nirob — a one-of-one digital celebration made only for the world's best brother. শুভ জন্মদিন নীরব!" />
-    <meta name="theme-color" content="#07070b" />
-    <title>Happy Birthday Nirob 🎂 | One Page, One Legend</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Pinyon+Script&family=Hind+Siliguri:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+import { useState } from "react";
+import { PhotoProvider } from "./context/PhotoContext";
+import IntroGate from "./components/IntroGate";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import Marquee from "./components/Marquee";
+import Features from "./components/Features";
+import Gallery from "./components/Gallery";
+import Letter from "./components/Letter";
+import Cake from "./components/Cake";
+import Testimonials from "./components/Testimonials";
+import FAQ from "./components/FAQ";
+import CTA from "./components/CTA";
+import Footer from "./components/Footer";
+
+export default function App() {
+  const [entered, setEntered] = useState(false);
+
+  return (
+    <PhotoProvider>
+      <div className="min-h-screen bg-night text-white">
+        <a
+          href="#why"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-gold-500 focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-night"
+        >
+          Skip to content
+        </a>
+        <IntroGate onEnter={() => setEntered(true)} />
+        <Navbar />
+        <main>
+          <Hero />
+          <Marquee />
+          <Features />
+          <Gallery />
+          <Letter />
+          <Cake />
+          <Testimonials />
+          <FAQ />
+          <CTA />
+        </main>
+        <Footer />
+        {/* entered marker for debugging / future use */}
+        <span className="hidden" data-entered={entered} aria-hidden="true" />
+      </div>
+    </PhotoProvider>
+  );
+}
